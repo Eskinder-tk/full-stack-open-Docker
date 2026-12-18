@@ -1,0 +1,197 @@
+ekndle@DESKTOP-0DF1IHP:/mnt/c/Users/ASUS/OneDrive/Desktop/full-stack-open-Containers/fs-containers$ docker container run --help
+Usage:  docker container run [OPTIONS] IMAGE [COMMAND] [ARG...]
+
+Create and run a new container from an image
+
+Aliases:
+  docker container run, docker run
+
+Options:
+      --add-host list                    Add a custom host-to-IP mapping (host:ip)
+      --annotation map                   Add an annotation to the container (passed through to the OCI runtime) (default map[])
+  -a, --attach list                      Attach to STDIN, STDOUT or STDERR
+      --blkio-weight uint16              Block IO (relative weight), between 10 and 1000, or 0 to disable (default 0)
+      --blkio-weight-device list         Block IO weight (relative device weight) (default [])
+      --cap-add list                     Add Linux capabilities
+      --cap-drop list                    Drop Linux capabilities
+      --cgroup-parent string             Optional parent cgroup for the container
+      --cgroupns string                  Cgroup namespace to use (host|private)
+                                         'host':    Run the container in the Docker host's cgroup namespace
+                                         'private': Run the container in its own private cgroup namespace
+                                         '':        Use the cgroup namespace as configured by the
+                                                    default-cgroupns-mode option on the daemon (default)
+      --cidfile string                   Write the container ID to the file
+      --cpu-period int                   Limit CPU CFS (Completely Fair Scheduler) period
+      --cpu-quota int                    Limit CPU CFS (Completely Fair Scheduler) quota
+      --cpu-rt-period int                Limit CPU real-time period in microseconds
+      --cpu-rt-runtime int               Limit CPU real-time runtime in microseconds
+  -c, --cpu-shares int                   CPU shares (relative weight)
+      --cpus decimal                     Number of CPUs
+      --cpuset-cpus string               CPUs in which to allow execution (0-3, 0,1)
+      --cpuset-mems string               MEMs in which to allow execution (0-3, 0,1)
+  -d, --detach                           Run container in background and print container ID
+      --detach-keys string               Override the key sequence for detaching a container
+      --device list                      Add a host device to the container
+      --device-cgroup-rule list          Add a rule to the cgroup allowed devices list
+      --device-read-bps list             Limit read rate (bytes per second) from a device (default [])
+      --device-read-iops list            Limit read rate (IO per second) from a device (default [])
+      --device-write-bps list            Limit write rate (bytes per second) to a device (default [])
+      --device-write-iops list           Limit write rate (IO per second) to a device (default [])
+      --dns list                         Set custom DNS servers
+      --dns-option list                  Set DNS options
+      --dns-search list                  Set custom DNS search domains
+      --domainname string                Container NIS domain name
+      --entrypoint string                Overwrite the default ENTRYPOINT of the image
+  -e, --env list                         Set environment variables
+      --env-file list                    Read in a file of environment variables
+      --expose list                      Expose a port or a range of ports
+      --gpus gpu-request                 GPU devices to add to the container ('all' to pass all GPUs)
+      --group-add list                   Add additional groups to join
+      --health-cmd string                Command to run to check health
+      --health-interval duration         Time between running the check (ms|s|m|h) (default 0s)
+      --health-retries int               Consecutive failures needed to report unhealthy
+      --health-start-interval duration   Time between running the check during the start period (ms|s|m|h) (default 0s)
+      --health-start-period duration     Start period for the container to initialize before starting health-retries
+                                         countdown (ms|s|m|h) (default 0s)
+      --health-timeout duration          Maximum time to allow one check to run (ms|s|m|h) (default 0s)
+      --help                             Print usage
+  -h, --hostname string                  Container host name
+      --init                             Run an init inside the container that forwards signals and reaps processes
+  -i, --interactive                      Keep STDIN open even if not attached
+      --ip ip                            IPv4 address (e.g., 172.30.100.104)
+      --ip6 ip                           IPv6 address (e.g., 2001:db8::33)
+      --ipc string                       IPC mode to use
+      --isolation string                 Container isolation technology
+  -l, --label list                       Set meta data on a container
+      --label-file list                  Read in a line delimited file of labels
+      --link list                        Add link to another container
+      --link-local-ip list               Container IPv4/IPv6 link-local addresses
+      --log-driver string                Logging driver for the container
+      --log-opt list                     Log driver options
+      --mac-address string               Container MAC address (e.g., 92:d0:c6:0a:29:33)
+  -m, --memory bytes                     Memory limit
+      --memory-reservation bytes         Memory soft limit
+      --memory-swap bytes                Swap limit equal to memory plus swap: '-1' to enable unlimited swap
+      --memory-swappiness int            Tune container memory swappiness (0 to 100) (default -1)
+      --mount mount                      Attach a filesystem mount to the container
+      --name string                      Assign a name to the container
+      --network network                  Connect a container to a network
+      --network-alias list               Add network-scoped alias for the container
+      --no-healthcheck                   Disable any container-specified HEALTHCHECK
+      --oom-kill-disable                 Disable OOM Killer
+      --oom-score-adj int                Tune host's OOM preferences (-1000 to 1000)
+      --pid string                       PID namespace to use
+      --pids-limit int                   Tune container pids limit (set -1 for unlimited)
+      --platform string                  Set platform if server is multi-platform capable
+      --privileged                       Give extended privileges to this container
+  -p, --publish list                     Publish a container's port(s) to the host
+  -P, --publish-all                      Publish all exposed ports to random ports
+      --pull string                      Pull image before running ("always", "missing", "never") (default "missing")
+  -q, --quiet                            Suppress the pull output
+      --read-only                        Mount the container's root filesystem as read only
+      --restart string                   Restart policy to apply when a container exits (default "no")
+      --rm                               Automatically remove the container and its associated anonymous volumes when it exits
+      --runtime string                   Runtime to use for this container
+      --security-opt list                Security Options
+      --shm-size bytes                   Size of /dev/shm
+      --sig-proxy                        Proxy received signals to the process (default true)
+      --stop-signal string               Signal to stop the container
+      --stop-timeout int                 Timeout (in seconds) to stop a container
+      --storage-opt list                 Storage driver options for the container
+      --sysctl map                       Sysctl options (default map[])
+      --tmpfs list                       Mount a tmpfs directory
+  -t, --tty                              Allocate a pseudo-TTY
+      --ulimit ulimit                    Ulimit options (default [])
+      --umask umask                      Set umask for the container
+      --use-api-socket                   Bind mount Docker API socket and required auth
+  -u, --user string                      Username or UID (format: <name|uid>[:<group|gid>])
+      --userns string                    User namespace to use
+      --uts string                       UTS namespace to use
+  -v, --volume list                      Bind mount a volume
+      --volume-driver string             Optional volume driver for the container
+      --volumes-from list                Mount volumes from the specified container(s)
+  -w, --workdir string                   Working directory inside the container
+ekndle@DESKTOP-0DF1IHP:/mnt/c/Users/ASUS/OneDrive/Desktop/full-stack-open-Containers/fs-containers$ docker container -ls -a
+unknown shorthand flag: 'l' in -ls
+
+Usage:  docker container
+
+Run 'docker container --help' for more information
+ekndle@DESKTOP-0DF1IHP:/mnt/c/Users/ASUS/OneDrive/Desktop/full-stack-open-Containers/fs-containers$ docker container ls -a
+CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
+0e5b48d678a4   ubuntu        "bash"     12 minutes ago   Exited (0) 9 minutes ago              affectionate_cohen
+a446cf7f2421   hello-world   "/hello"   20 minutes ago   Exited (0) 20 minutes ago             ecstatic_ramanujan
+5a0567683de5   hello-world   "/hello"   35 hours ago     Exited (0) 35 hours ago               heuristic_mendel
+d9d367df41cc   hello-world   "/hello"   35 hours ago     Exited (0) 35 hours ago               sweet_pare
+ekndle@DESKTOP-0DF1IHP:/mnt/c/Users/ASUS/OneDrive/Desktop/full-stack-open-Containers/fs-containers$ docker start affectionate_cohen 
+ecstatic_ramanujan  heuristic_mendel    sweet_pare          
+ekndle@DESKTOP-0DF1IHP:/mnt/c/Users/ASUS/OneDrive/Desktop/full-stack-open-Containers/fs-containers$ docker start affectionate_cohen
+affectionate_cohen
+ekndle@DESKTOP-0DF1IHP:/mnt/c/Users/ASUS/OneDrive/Desktop/full-stack-open-Containers/fs-containers$ docker container ls -a
+CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
+0e5b48d678a4   ubuntu        "bash"     15 minutes ago   Up 39 seconds                         affectionate_cohen
+a446cf7f2421   hello-world   "/hello"   24 minutes ago   Exited (0) 24 minutes ago             ecstatic_ramanujan
+5a0567683de5   hello-world   "/hello"   35 hours ago     Exited (0) 35 hours ago               heuristic_mendel
+d9d367df41cc   hello-world   "/hello"   35 hours ago     Exited (0) 35 hours ago               sweet_pare
+ekndle@DESKTOP-0DF1IHP:/mnt/c/Users/ASUS/OneDrive/Desktop/full-stack-open-Containers/fs-containers$ docker kill affectionate_cohen 
+affectionate_cohen
+ekndle@DESKTOP-0DF1IHP:/mnt/c/Users/ASUS/OneDrive/Desktop/full-stack-open-Containers/fs-containers$ docker container ls -a
+CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                       PORTS     NAMES
+0e5b48d678a4   ubuntu        "bash"     16 minutes ago   Exited (137) 4 seconds ago             affectionate_cohen
+a446cf7f2421   hello-world   "/hello"   25 minutes ago   Exited (0) 25 minutes ago              ecstatic_ramanujan
+5a0567683de5   hello-world   "/hello"   35 hours ago     Exited (0) 35 hours ago                heuristic_mendel
+d9d367df41cc   hello-world   "/hello"   35 hours ago     Exited (0) 35 hours ago                sweet_pare
+ekndle@DESKTOP-0DF1IHP:/mnt/c/Users/ASUS/OneDrive/Desktop/full-stack-open-Containers/fs-containers$ docker start affectionate_cohen -i
+root@0e5b48d678a4:/# apt-get update
+Get:1 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+Get:2 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:5 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1061 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]             
+Get:9 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]         
+Get:10 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]               
+Get:11 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+Get:12 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1027 kB]                                        
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1260 kB]                                            
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]                                      
+Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]                                       
+Get:17 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]                                       
+Fetched 29.0 MB in 23s (1244 kB/s)                                                                                                
+Reading package lists... Done
+root@0e5b48d678a4:/# apt-get -y install nano
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Solving dependencies... Done
+Suggested packages:
+  hunspell
+The following NEW packages will be installed:
+  nano
+0 upgraded, 1 newly installed, 0 to remove and 26 not upgraded.
+Need to get 289 kB of archives.
+After this operation, 893 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 nano amd64 8.7.1-1ubuntu0.1 [289 kB]
+Fetched 289 kB in 1s (314 kB/s)
+debconf: unable to initialize frontend: Dialog
+debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 79, <STDIN> line 1.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 1.)
+debconf: falling back to frontend: Teletype
+Selecting previously unselected package nano.
+(Reading database ... 7789 files and directories currently installed.)
+Preparing to unpack .../nano_8.7.1-1ubuntu0.1_amd64.deb ...
+Unpacking nano (8.7.1-1ubuntu0.1) ...
+Setting up nano (8.7.1-1ubuntu0.1) ...
+update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/editor.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group editor) does not exist
+update-alternatives: using /bin/nano to provide /usr/bin/pico (pico) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/pico.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group pico) does not exist
+root@0e5b48d678a4:/# nano /usr/src/app/index.js
+root@0e5b48d678a4:/# nano /usr/src/app/index.js
+root@0e5b48d678a4:/# nano /usr/src/app/index.js
+root@0e5b48d678a4:/# 

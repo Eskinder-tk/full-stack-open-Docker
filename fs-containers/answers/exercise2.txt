@@ -1,0 +1,12 @@
+ekndle@DESKTOP-0DF1IHP:/mnt/c/Users/ASUS/OneDrive/Desktop/full-stack-open-Containers/fs-containers$ docker run -it ubuntu bash
+Unable to find image 'ubuntu:latest' locally
+latest: Pulling from library/ubuntu
+061e132f6062: Pull complete 
+07873f573b71: Pull complete 
+9598104fee80: Download complete 
+Digest: sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+Status: Downloaded newer image for ubuntu:latest
+root@0e5b48d678a4:/# mkdir -p /usr/src/app
+root@0e5b48d678a4:/# touch /usr/src/app/index.js
+root@0e5b48d678a4:/# exit
+exit
