@@ -12,7 +12,7 @@ When running the server, visit http://localhost:3000 to see visit counter, or gi
 
 # MongoDB
 
-The application has /todos crud which requires a MongoDB. Pass connection url with env `MONGO_URL`
+The application has /todos crud which requires a MongoDB. Set `MONGO_URL` in the environment or in a local `.env` file before starting the backend. The npm start and dev scripts load `.env` automatically.
 
 # Redis
 

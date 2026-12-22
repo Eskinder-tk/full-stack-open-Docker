@@ -34,13 +34,35 @@ singleRouter.delete('/', async (req, res) => {
 });
 
 /* GET todo. */
-singleRouter.get('/', async (req, res) => {
-  res.sendStatus(405); // Implement this
+router.get('/:id', async (req, res,) => {
+  try {
+    const todo = await Todo.findById(req.params.id);
+    if (!todo) {
+      return res.status(404).end();
+    }
+    res.json(todo);
+  } catch (err) {
+    return res.status(404).end();
+  }
 });
 
 /* PUT todo. */
-singleRouter.put('/', async (req, res) => {
-  res.sendStatus(405); // Implement this
+router.put('/:id', async (req, res) => {
+  try {
+    const { text, done } = req.body;
+    const updatedTodo = await Todo.findByIdAndUpdate(
+      req.params.id,
+      { text, done },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedTodo) {
+      return res.status(404).end();
+    }
+    res.json(updatedTodo);
+  } catch (err) {
+    return res.status(404).end();
+  }
 });
 
 router.use('/:id', findByIdMiddleware, singleRouter)
